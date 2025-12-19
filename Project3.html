@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toggle Text (ON/OFF) | Eyob Embiale</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        
+        header {
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            color: #4dccbd;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .student-info {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            display: inline-block;
+        }
+        
+        .student-info span {
+            color: #4dccbd;
+            font-weight: 600;
+        }
+        
+        .text-display {
+            margin: 40px 0;
+        }
+        
+        .status-text {
+            font-size: 8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-align: center;
+            transition: all 0.3s ease;
+            letter-spacing: 5px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .status-text.off {
+            color: #ff6b6b;
+        }
+        
+        .status-text.on {
+            color: #4dccbd;
+        }
+        
+        .button-section {
+            margin: 40px 0;
+        }
+        
+        .toggle-btn {
+            background: linear-gradient(to right, #4dccbd, #2a9d8f);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: inline-block;
+        }
+        
+        .toggle-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to right, #2a9d8f, #4dccbd);
+        }
+        
+        .toggle-btn:active {
+            transform: translateY(0);
+        }
+        
+        .instructions {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 40px;
+            text-align: left;
+        }
+        
+        .instructions h2 {
+            color: #4dccbd;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .instructions p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        .counter {
+            font-size: 1.1rem;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: inline-block;
+        }
+        
+        .counter span {
+            color: #4dccbd;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .status-text {
+                font-size: 5rem;
+            }
+            
+            .toggle-btn {
+                padding: 15px 30px;
+                font-size: 1.1rem;
+            }
+            
+            .student-info, .instructions {
+                padding: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.7rem;
+            }
+            
+            .status-text {
+                font-size: 4rem;
+                letter-spacing: 3px;
+            }
+            
+            .toggle-btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .instructions h2 {
+                font-size: 1.3rem;
+            }
+        }
+        
+        footer {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Toggle Text Project</h1>
+            <p class="subtitle">A simple DOM manipulation exercise</p>
+            <div class="student-info">
+                Created by: <span>Eyob Embiale</span> | Pre-Engineering Student
+            </div>
+        </header>
+        
+        <main>
+            <section class="text-display">
+                <h2 class="status-text off" id="statusText">OFF</h2>
+            </section>
+            
+            <section class="button-section">
+                <button class="toggle-btn" id="toggleBtn">Toggle</button>
+            </section>
+            
+            <div class="counter">
+                Toggle Count: <span id="toggleCount">0</span>
+            </div>
+            
+            <div class="instructions">
+                <h2>How It Works</h2>
+                <p>This project demonstrates basic JavaScript DOM manipulation:</p>
+                <ul>
+                    <li>Click the "Toggle" button to switch between ON and OFF states</li>
+                    <li>The text color changes based on the current state</li>
+                    <li>JavaScript tracks the current state with a variable</li>
+                    <li>The toggle count tracks how many times you've clicked</li>
+                    <li>All styling is done with pure CSS (no frameworks)</li>
+                    <li>The layout is fully responsive and works on all screen sizes</li>
+                </ul>
+                <p><strong>Project Requirements Met:</strong> HTML structure, CSS styling (Flexbox, responsive design), JavaScript DOM manipulation with click events.</p>
+            </div>
+        </main>
+        
+        
+    </div>
+
+    <script>
+        // Get DOM elements
+        const statusText = document.getElementById('statusText');
+        const toggleBtn = document.getElementById('toggleBtn');
+        const toggleCountElement = document.getElementById('toggleCount');
+        
+        // Initialize state variables
+        let isOn = false; // Initial state is OFF
+        let toggleCount = 0;
+        
+        // Update the toggle count display
+        function updateToggleCount() {
+            toggleCountElement.textContent = toggleCount;
+        }
+        
+        // Toggle the text between ON and OFF
+        function toggleText() {
+            // Toggle the state
+            isOn = !isOn;
+            
+            // Update the text and styling based on state
+            if (isOn) {
+                statusText.textContent = 'ON';
+                statusText.classList.remove('off');
+                statusText.classList.add('on');
+            } else {
+                statusText.textContent = 'OFF';
+                statusText.classList.remove('on');
+                statusText.classList.add('off');
+            }
+            
+            // Increment and update toggle count
+            toggleCount++;
+            updateToggleCount();
+            
+            // Add a visual feedback effect to the button
+            toggleBtn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                toggleBtn.style.transform = '';
+            }, 150);
+        }
+        
+        // Add event listener to the toggle button
+        toggleBtn.addEventListener('click', toggleText);
+        
+        // Initialize the toggle count display
+        updateToggleCount();
+        
+        // Optional: Add keyboard support (Spacebar or Enter to toggle)
+        document.addEventListener('keydown', function(event) {
+            if (event.code === 'Space' || event.code === 'Enter') {
+                event.preventDefault(); // Prevent spacebar from scrolling the page
+                toggleText();
+            }
+        });
+    </script>
+</body>
+</html>
